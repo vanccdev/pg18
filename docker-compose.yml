@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: pg18
+    restart: always                # 🔥 se reinicia automáticamente al arrancar Docker
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - my_shared_network          # tu red personalizada
+
+volumes:
+  pgdata:
+
+networks:
+  my_shared_network:
+    external: true                 # usa una red ya existente
